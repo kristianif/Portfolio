@@ -33,11 +33,8 @@
   .hero p{margin:0;font-size:20px;max-width:560px;color:#eceae5}
   .hero .credit{position:absolute;z-index:1;right:28px;bottom:16px;font-size:13px;color:#cfcac0}
   /* intro */
-  .intro{display:grid;grid-template-columns:1.6fr 1fr;gap:56px;padding:56px 0 20px}
+  .intro{display:grid;grid-template-columns:minmax(0,720px);padding:56px 0 20px}
   .intro p{margin:0 0 14px;font-size:19px}
-  .intro .side{align-self:start;font-size:16px;border-left:3px solid #2b6c8c;padding-left:18px;color:#3b3f44}
-  .intro .side div{margin-bottom:8px}
-  .intro .side b{display:block;font-weight:600;color:#16191c}
   /* sections */
   .label{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#6c6f73;margin:80px 0 0;padding-bottom:10px;border-bottom:2px solid #16191c}
   .proj{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:48px;padding:48px 0;border-bottom:1px solid #d9d6cf}
@@ -63,35 +60,9 @@
   .proj,.label{scroll-margin-top:58px}
   .proj .result{font-weight:600;color:#16191c;border-left:3px solid #2b6c8c;padding:2px 0 2px 12px;margin:0 0 16px;line-height:1.45}
   .grid figure.fit img{object-fit:contain;background:#fff}
-  .intro .side a{color:#23262a;text-decoration:none;border-bottom:1px solid #9fb8c6} .intro .side a:hover{color:#174a63;border-bottom-color:#174a63}
   /* project cards */
-  .carousel{position:relative;margin:26px 0 0}
-  .cards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 0 6px}
-  .cards::-webkit-scrollbar{display:none}
-  .cards a{flex:0 0 calc((100% - 42px)/4);scroll-snap-align:start}
-  .cbtn{position:absolute;top:calc(50% - 40px);width:44px;height:44px;border-radius:50%;border:1px solid #c9c5bc;background:#fff;color:#16191c;font-size:30px;line-height:38px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15);z-index:2;padding:0}
-  .cbtn:hover{border-color:#2b6c8c;color:#2b6c8c} .cbtn[disabled]{opacity:0;pointer-events:none}
-  .cbtn.prev{left:-22px} .cbtn.next{right:-22px}
-  .chint{font-size:14px;color:#6c6f73;margin:6px 0 8px} .chint .hm{display:none}
-  /* looping carousel (turned on by JS; without JS the cards scroll sideways) */
-  .carousel.ring{margin-top:30px}
-  .carousel.ring .cards{display:block;position:relative;overflow:hidden;height:var(--h,360px);padding:0;scroll-snap-type:none;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-  .carousel.ring .cards a{position:absolute;left:50%;top:50%;width:var(--w,380px);transition:transform .5s cubic-bezier(.22,.61,.36,1),opacity .5s,box-shadow .5s,border-color .15s;will-change:transform;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-  .carousel.ring .cards a.front{box-shadow:0 12px 30px rgba(0,0,0,.22);border-color:#c9c5bc}
-  .carousel.ring .cards a.front:hover{border-color:#2b6c8c}
-  .carousel.ring .cards a.nt{transition:none}
-  .carousel.ring .cards a img{pointer-events:none;-webkit-user-drag:none}
-  .carousel.ring .cards a:not(.front) span{font-size:18px}
-  .carousel.ring .cards a.r span,.carousel.ring .cards a.r small{text-align:right}
-  .carousel.ring .cbtn{top:calc(50% - 22px);z-index:20}
-  .carousel.ring .cbtn.prev{left:-6px} .carousel.ring .cbtn.next{right:-6px}
-  .cdots{display:none}
-  .carousel.ring + .cdots{display:flex;justify-content:center;gap:4px;margin:14px 0 0}
-  .cdots button{width:22px;height:22px;border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
-  .cdots button::after{content:"";width:8px;height:8px;border-radius:50%;background:#c9c5bc;transition:background .2s,transform .2s}
-  .cdots button[aria-current="true"]::after{background:#2b6c8c;transform:scale(1.3)}
-  .carousel.ring ~ .chint{text-align:center}
-  .proj .back{margin-top:22px;font-size:15px} .proj .back a{color:#2b6c8c;text-decoration:none} .proj .back a:hover{text-decoration:underline}
+  .cards{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin:26px 0 10px}
+  .cards a{flex:0 0 calc((100% - 36px)/3)}
   .topbar{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(244,242,238,.96);border-bottom:1px solid #d9d6cf;backdrop-filter:blur(6px);transform:translateY(-100%);transition:transform .2s}
   .topbar.on{transform:none}
   .topbar .page{display:flex;align-items:center;justify-content:space-between;height:50px}
@@ -100,8 +71,7 @@
   .cards a{display:block;text-decoration:none;color:#16191c;background:#fff;border:1px solid #e1ded7;border-radius:3px;overflow:hidden;transition:border-color .15s,transform .15s}
   .cards a:hover{border-color:#2b6c8c;transform:translateY(-2px)}
   .cards img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:#ddd}
-  .cards span{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:19px;line-height:1.15;padding:9px 11px 0}
-  .cards small{display:block;font-size:13.5px;color:#6c6f73;padding:2px 11px 10px}
+  .cards span{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:20px;line-height:1.15;padding:10px 12px 12px}
   details.more{margin:0 0 22px}
   details.more summary{display:inline-block;list-style:none;border:1px solid #2b6c8c;border-radius:3px;padding:5px 14px;font-size:17px;margin:0 0 16px}
   details.more summary::-webkit-details-marker{display:none}
@@ -132,14 +102,13 @@
     .proj .copy{position:static}
     .job{grid-template-columns:1fr;gap:2px}
     .grid.c3,.grid.c4{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .cards a{flex-basis:calc((100% - 14px)/2.3)}
-    .cbtn{display:none} .chint .hd{display:none} .chint .hm{display:inline}
+    .cards{gap:14px} .cards a{flex-basis:calc((100% - 14px)/2)}
   }
   @media (max-width:560px){
     body{font-size:16.5px} .page{padding:0 18px}
     .hero .bar nav a{margin-left:14px;font-size:15px} .hero .bar .name{display:none}
     .hero p{font-size:17px} .hero .credit{right:18px}
-    .cards a{flex-basis:72%}
+    .cards span{font-size:17px;padding:8px 10px 10px}
     .topbar .tn{display:none} .topbar nav a{margin:0 16px 0 0} .topbar .page{justify-content:flex-start}
   }
 </style>
@@ -164,15 +133,10 @@
     <p>Here are some of my projects, from school and from my own time.</p>
     <figure class="lead" style="margin-top:10px"><img src="img/me.jpg" alt="Kristian Felten on the south coast of Iceland" style="width:100%;display:block;border-radius:2px"><figcaption>South coast of Iceland.</figcaption></figure>
   </div>
-  <div class="side">
-    <div><b>Most recent</b><a href="#experience">Mechanical Engineering Intern, Z&middot;AERO (summer 2026)</a></div>
-    <div><b>Capstone</b><a href="#separator">Mechanical design lead, IFIRE Lab pine needle separator</a></div>
-    <div><b>Lab work</b><a href="#concrete">Concrete thermal conductivity study</a></div>
-  </div>
 </section>
 
 <h2 class="label" id="projects">Projects</h2>
-<div class="carousel"><button class="cbtn prev" type="button" aria-label="Previous projects">&#8249;</button><nav class="cards" aria-label="Projects"><a href="#separator"><img src="img/c/cap-rig.jpg" alt="" loading="lazy"><span>Pine needle separator</span><small>Senior capstone</small></a><a href="#concrete"><img src="img/c/con-cups.jpg" alt="" loading="lazy"><span>Concrete thermal conductivity</span><small>Lab study</small></a><a href="#pondjet"><img src="img/c/pj-model.jpg" alt="" loading="lazy"><span>Aerating pond jet</span><small>CFD in OpenFOAM</small></a><a href="#pinball"><img src="img/c/pinball-game.jpg" alt="" loading="lazy"><span>Pinball machine</span><small>Class project</small></a><a href="#machining"><img src="img/c/cube.jpg" alt="" loading="lazy"><span>Machining projects</span><small>CNC and manual</small></a><a href="#crossmember"><img src="img/c/xm-fab.jpg" alt="" loading="lazy"><span>Transmission crossmember</span><small>Design and fabrication</small></a><a href="#cad"><img src="img/c/fuelcap.jpg" alt="" loading="lazy"><span>CAD parts</span><small>Fusion 360</small></a><a href="#jeep"><img src="img/c/jeep-hero.jpg" alt="" loading="lazy"><span>1973 Jeep CJ5</span><small>Frame-off rebuild</small></a><a href="#powerstroke"><img src="img/c/ps-built.jpg" alt="" loading="lazy"><span>7.3L Powerstroke</span><small>Engine rebuild</small></a><a href="#cvt"><img src="img/c/cvt.jpg" alt="" loading="lazy"><span>Subaru CVT cutaway</span><small>Automotive program</small></a></nav><button class="cbtn next" type="button" aria-label="More projects">&#8250;</button></div><div class="cdots" aria-label="Choose a project"></div><p class="chint">10 projects. <span class="hd">Use the arrows to spin through them</span><span class="hm">Swipe to spin through them</span>, and tap the front one to open it.</p>
+<nav class="cards" aria-label="Projects"><a href="#separator"><img src="img/c/cap-rig.jpg" alt="" loading="lazy"><span>Pine needle separator</span></a><a href="#concrete"><img src="img/c/con-cups.jpg" alt="" loading="lazy"><span>Concrete thermal conductivity</span></a><a href="#pondjet"><img src="img/c/pj-model.jpg" alt="" loading="lazy"><span>Aerating pond jet</span></a><a href="#pinball"><img src="img/c/pinball-game.jpg" alt="" loading="lazy"><span>Pinball machine</span></a><a href="#machining"><img src="img/c/cube.jpg" alt="" loading="lazy"><span>Machining projects</span></a><a href="#crossmember"><img src="img/c/xm-fab.jpg" alt="" loading="lazy"><span>Transmission crossmember</span></a><a href="#cad"><img src="img/c/fuelcap.jpg" alt="" loading="lazy"><span>CAD parts</span></a><a href="#jeep"><img src="img/c/jeep-hero.jpg" alt="" loading="lazy"><span>1973 Jeep CJ5</span></a><a href="#powerstroke"><img src="img/c/ps-built.jpg" alt="" loading="lazy"><span>7.3L Powerstroke</span></a><a href="#cvt"><img src="img/c/cvt.jpg" alt="" loading="lazy"><span>Subaru CVT cutaway</span></a></nav>
 
 <article class="proj" id="separator">
   <div class="copy">
@@ -181,7 +145,6 @@
     <p class="result">Trommel prototype built and sorting test samples. The target is under 1% debris in the finished needles.</p>
     <p>The IFIRE Lab uses large amounts of pine needles as fuel for fire testing, and right now they're cleaned by hand. Our team is building a machine that does it automatically. Material goes up an inclined conveyor that pulls out the big debris like pinecones and sticks, then into a rotating trommel that sieves out the rest. The goal is less than 1% debris in the finished needles.</p>
     <p>I'm leading the mechanical design and working mostly on the conveyor stage. One idea we're testing uses a cam to bump the belt so larger pieces jump over a baffle while the needles keep going.</p>
-    <p class="back"><a href="#projects">&#8593; All projects</a></p>
   </div>
   <div>
     <figure class="lead"><a href="img/cap-built.jpg" data-cap="Printed trommel frame and inlet funnel, assembled with tube spacers and allthread."><img src="img/cap-built.jpg" alt="Printed trommel frame and inlet funnel, assembled with tube spacers and allthread."></a><figcaption>Printed trommel frame and inlet funnel, assembled with tube spacers and allthread.</figcaption></figure>
@@ -197,7 +160,6 @@
     <p class="result">Perlite mixes conducted about 60% less heat than pea gravel mixes: 0.65 to 1.00 vs. 1.98 to 2.08 W/(m&middot;K).</p>
     <p>For this lab, two classmates and I measured how mix design changes how well concrete conducts heat. We mixed 16 samples of cement, sand and aggregate at 1-2-3 by weight, using either pea gravel or perlite (swapped in at the same volume) and water-cement ratios of 0.4 and 0.6, four of each combination, and tested them in random order. Once they cured, we measured each one with a KD2 Pro thermal properties analyzer.</p>
     <p>The aggregate mattered most. The pea gravel mixes averaged 1.98 to 2.08 W/(m&middot;K), while the perlite mixes averaged 0.65 at a 0.4 water-cement ratio and 1.00 at 0.6, so perlite concrete insulates much better. In our two-factor analysis, only the aggregate effect was statistically significant at 95%. More water raised conductivity in our data, mostly in the perlite mixes, but that change was within our measurement scatter (the KD2 Pro is rated &plusmn;10%), so we couldn't call it a real effect.</p>
-    <p class="back"><a href="#projects">&#8593; All projects</a></p>
   </div>
   <div>
     <figure class="lead"><a href="img/con-cups.jpg" data-cap="Samples at 0.4 and 0.6 water-cement ratio."><img src="img/con-cups.jpg" alt="Concrete samples in labeled cups"></a><figcaption>Samples at 0.4 and 0.6 water-cement ratio.</figcaption></figure>
@@ -212,7 +174,6 @@
     <p class="result">In CFD, a 42 mm eductor pulled in about 4.3 times the pump flow in pond water, up from 2.6 times at 27 mm.</p>
     <p>A 3D printed jet that runs off my pond's 5,200 GPH waterfall pump, sits 2 to 4" under the surface and mixes air into the water. My first version pulled air but didn't move much pond water.</p>
     <p>The new design works like a jet pump. Water goes through a 6.4 mm nozzle and across a sealed air chamber, which pulls air in through a tube above the waterline. The jet then fires into a wider eductor tube and drags extra pond water in with it. I sized the eductor with a 2D axisymmetric model in OpenFOAM. Next is printing it in ASA and testing it in the pond.</p>
-    <p class="back"><a href="#projects">&#8593; All projects</a></p>
   </div>
   <div>
     <figure class="lead"><a href="img/pj-model.jpg" data-cap="New version, with the eductor tube sized in CFD."><img src="img/pj-model.jpg" alt="New version, with the eductor tube sized in CFD."></a><figcaption>New version, with the eductor tube sized in CFD.</figcaption></figure>
@@ -227,7 +188,6 @@
     <p class="when">Class project, ME 223</p>
     <p class="result">Finished and playable, with flippers driven by solenoid coils I wound by hand.</p>
     <p>We built a working pinball machine for this class. I made the flipper drive: I wound the solenoid coils myself, made 3D printed flippers for them, and added end-of-stroke switches that signal when each flipper reaches the top of its travel. The whole system runs off a 20V DeWalt battery and is switched through relays from arcade buttons on the side of the cabinet.</p>
-    <p class="back"><a href="#projects">&#8593; All projects</a></p>
   </div>
   <div>
     <figure class="lead"><video src="img/pinball-game-a.mp4" poster="img/pinball-game.jpg" autoplay muted loop playsinline controls preload="metadata" style="display:block;max-width:440px;width:100%;border-radius:2px;background:#000"></video><figcaption>The finished machine being played.</figcaption></figure>
@@ -246,7 +206,6 @@
     <p class="result">A Turner&rsquo;s cube for my CNC machine shop certification, and a working tap wrench from manual machining class.</p>
     <p><b>Turner's cube.</b> I programmed this in Mastercam and milled it on a CNC as part of my machine shop certification. It's four nested cubes cut from one block of aluminum, so each pocket has to break through to the next one without cutting into the cube inside.</p>
     <p><b>Tap wrench.</b> I made this for my manual machining class. It has knurled handles and a sliding jaw that's tightened with brass screws to hold the tap.</p>
-    <p class="back"><a href="#projects">&#8593; All projects</a></p>
   </div>
   <div>
     <div class="grid c2 "><figure><a href="img/cube.jpg" data-cap="Turner's cube, programmed in Mastercam and CNC milled as part of machine shop certification."><img src="img/t/cube.jpg" alt="Turner's cube, programmed in Mastercam and CNC milled as part of machine shop certification." loading="lazy"></a><figcaption>Turner's cube, programmed in Mastercam and CNC milled as part of machine shop certification.</figcaption></figure><figure><a href="img/tapwrench.jpg" data-cap="Tap wrench project for the manual machining class."><img src="img/t/tapwrench.jpg" alt="Tap wrench project for the manual machining class." loading="lazy"></a><figcaption>Tap wrench project for the manual machining class.</figcaption></figure></div>
@@ -259,7 +218,6 @@
     <p class="when">Personal project</p>
     <p class="result">Designed, cut, bent, welded and finished for a Ford 460 and ZF5 swap in a 1978 Ford.</p>
     <p>I needed a crossmember for a Ford 460 swap with a ZF5 transmission, so I designed one in Fusion 360 as a sheet metal part with lightening holes along the webs. Then I cut it from flat stock, bent it, welded it and finished it.</p>
-    <p class="back"><a href="#projects">&#8593; All projects</a></p>
   </div>
   <div>
     <figure class="lead"><a href="img/xm-fab.jpg" data-cap="Transmission crossmember for Ford 460 swap with ZF5 transmission in 1978 Ford."><img src="img/xm-fab.jpg" alt="Transmission crossmember for Ford 460 swap with ZF5 transmission in 1978 Ford."></a><figcaption>Transmission crossmember for Ford 460 swap with ZF5 transmission in 1978 Ford.</figcaption></figure>
@@ -273,7 +231,6 @@
     <p class="when">Personal projects, Fusion 360</p>
     <p class="result">A brake line bracket to replace rusted originals, and a one-piece gas cap for a 1948 Cessna.</p>
     <p>Smaller parts I've modeled to fix or replace things: a brake line mounting bracket for rusted originals, and a single-piece gas cap I'm designing for a 1948 Cessna.</p>
-    <p class="back"><a href="#projects">&#8593; All projects</a></p>
   </div>
   <div>
     <div class="grid c2"><figure class="fit"><a href="img/bracket.jpg" data-cap="Brake line mounting bracket model to replace rusted originals."><img src="img/t/bracket.jpg" alt="Brake line mounting bracket model to replace rusted originals." loading="lazy"></a><figcaption>Brake line mounting bracket model to replace rusted originals.</figcaption></figure><figure class="fit"><a href="img/fuelcap.jpg" data-cap="Designing single piece gas cap for 1948 Cessna."><img src="img/t/fuelcap.jpg" alt="Designing single piece gas cap for 1948 Cessna." loading="lazy"></a><figcaption>Designing single piece gas cap for 1948 Cessna.</figcaption></figure></div>
@@ -288,7 +245,6 @@
     <p>This Jeep was in a fire and a crash in 2017, and I've been rebuilding it in my own shop since 2020. I took it down to a bare frame, sandblasted everything, and painted, powder coated or Cerakoted every part before it went back on. The underbody and the inside of the tub are done in color-matched Raptor Liner.</p>
     <p>I've done the work myself, from the frame and drivetrain to the wiring and body. It runs a small block Chevy 350 with a rebuilt Quadrajet. A few of the things I built along the way: the twin-stick transfer case linkage and shifters, the fuel lines, seat brackets and transmission tunnel covers. Where an off-the-shelf part didn't fit, I made one, like the fuel filler adapter I designed to clamp against the tub so I wouldn't have to cut the sheet metal.</p>
     <p>I also wired the whole thing myself, including a fender-mounted relay tray, a fuse and relay panel, and a harness with two bulkhead connectors at the firewall so the dash panel comes out for service. The dash has digital reproduction gauges, a GPS speedometer and a switch panel. Body work and paint are done, and now I'm on final assembly.</p>
-    <p class="back"><a href="#projects">&#8593; All projects</a></p>
   </div>
   <div>
     <figure class="lead"><a href="img/jeep-hero.jpg" data-cap="After paint, still in the booth."><img src="img/jeep-hero.jpg" alt="Light blue 1973 Jeep CJ5 in a paint booth"></a><figcaption>After paint, still in the booth.</figcaption></figure>
@@ -312,7 +268,6 @@
     <li>New oil pump, oil cooler, intake boots and all new pressure lines.</li>
     <li>Powder coated intake parts and valve covers.</li>
     </ul>
-    <p class="back"><a href="#projects">&#8593; All projects</a></p>
   </div>
   <div>
     <figure class="lead"><a href="img/ps-built.jpg" data-cap="Engine after assembly, with the turbo I rebuilt."><img src="img/ps-built.jpg" alt="Engine after assembly, with the turbo I rebuilt."></a><figcaption>Engine after assembly, with the turbo I rebuilt.</figcaption></figure>
@@ -327,7 +282,6 @@
     <p class="when">Automotive technology program, North Idaho College</p>
     <p class="result">A finished cutaway that shows the variable pulleys, chain and pump.</p>
     <p>I took a Subaru CVT apart, modified the case, and put it back together as a cutaway so you can see how it works inside: the variable pulleys, the CVT chain and the pump.</p>
-    <p class="back"><a href="#projects">&#8593; All projects</a></p>
   </div>
   <div>
     <figure class="lead"><video src="img/cvt-a.mp4" poster="img/cvt.jpg" autoplay muted loop playsinline controls preload="metadata" style="display:block;max-width:420px;width:100%;border-radius:2px;background:#000"></video><figcaption>A walk around of the cutaway: the variable pulleys, CVT chain and pump.</figcaption></figure>
@@ -417,73 +371,6 @@ document.querySelectorAll('details.more').forEach(function(d){
 </script>
 <script>
 (function(){
-  var wrap=document.querySelector('.carousel'),c=wrap&&wrap.querySelector('.cards');
-  if(c){
-    var pv=wrap.querySelector('.cbtn.prev'),nx=wrap.querySelector('.cbtn.next'),dots=document.querySelector('.cdots');
-    var cards=[].slice.call(c.querySelectorAll('a')),n=cards.length,cur=0,last={},W=380,X1=0,X2=0,phone=false;
-    wrap.classList.add('ring');
-    pv.setAttribute('aria-label','Previous project');nx.setAttribute('aria-label','Next project');
-    cards.forEach(function(a,i){
-      var b=document.createElement('button');b.type='button';
-      b.setAttribute('aria-label',a.querySelector('span').textContent);
-      b.addEventListener('click',function(){go(i);});dots.appendChild(b);
-      a.querySelector('img').loading='eager';
-    });
-    var db=[].slice.call(dots.children);
-    function off(i){var o=((i-cur)%n+n)%n;if(o>n/2)o-=n;return o;}
-    function size(){
-      var cw=c.clientWidth;phone=cw<620;
-      W=phone?Math.round(cw*0.74):Math.round(Math.min(420,cw*0.4));
-      X1=phone?W*0.70:W*0.66;X2=W*1.06;
-      c.style.setProperty('--w',W+'px');
-      var h=0;cards.forEach(function(a){h=Math.max(h,a.offsetHeight);});
-      c.style.setProperty('--h',(h+28)+'px');
-      place(true);
-    }
-    function place(instant){
-      cards.forEach(function(a,i){
-        var o=off(i),ao=Math.abs(o);
-        var x=o===0?0:(o>0?1:-1)*(ao===1?X1:X2+(ao-2)*W*0.4);
-        var sc=ao===0?1:ao===1?0.8:0.64;
-        var op=ao===0?1:ao===1?(phone?0.7:0.9):ao===2&&!phone?0.55:0;
-        var jump=instant||(i in last&&Math.abs(o-last[i])>n/2);
-        a.classList.toggle('nt',jump);
-        a.style.transform='translate(-50%,-50%) translateX('+x.toFixed(1)+'px) scale('+sc+')';
-        a.style.opacity=op;a.style.zIndex=10-ao;
-        a.style.pointerEvents=op>0?'':'none';
-        a.classList.toggle('front',o===0);
-        a.classList.toggle('r',o>0);
-        a.tabIndex=o===0?0:-1;
-        a.setAttribute('aria-hidden',o===0?'false':'true');
-        last[i]=o;
-      });
-      if(instant)c.offsetWidth;
-      db.forEach(function(b,i){b.setAttribute('aria-current',i===cur?'true':'false');});
-    }
-    function go(i){cur=((i%n)+n)%n;place(false);}
-    pv.addEventListener('click',function(){go(cur-1);});
-    nx.addEventListener('click',function(){go(cur+1);});
-    wrap.addEventListener('keydown',function(e){
-      if(e.key==='ArrowLeft'){go(cur-1);e.preventDefault();}
-      else if(e.key==='ArrowRight'){go(cur+1);e.preventDefault();}
-    });
-    var sx=null,sy=0,dx=0,moved=false;
-    c.addEventListener('pointerdown',function(e){if(e.button>0)return;sx=e.clientX;sy=e.clientY;dx=0;moved=false;});
-    c.addEventListener('pointermove',function(e){if(sx===null)return;dx=e.clientX-sx;if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(e.clientY-sy))moved=true;});
-    function end(){if(sx===null)return;if(moved&&Math.abs(dx)>36)go(cur+(dx<0?1:-1));sx=null;}
-    c.addEventListener('pointerup',end);c.addEventListener('pointercancel',function(){sx=null;});
-    c.addEventListener('pointerleave',end);
-    c.addEventListener('dragstart',function(e){e.preventDefault();});
-    cards.forEach(function(a,i){
-      a.addEventListener('click',function(e){
-        if(moved){e.preventDefault();moved=false;return;}
-        if(off(i)!==0){e.preventDefault();go(i);}
-      });
-    });
-    window.addEventListener('resize',size);
-    window.addEventListener('load',size);
-    size();
-  }
   var tb=document.getElementById('topbar'),h=document.querySelector('.hero');
   if(tb&&h&&'IntersectionObserver' in window){
     new IntersectionObserver(function(e){var on=!e[0].isIntersecting;tb.classList.toggle('on',on);tb.setAttribute('aria-hidden',on?'false':'true');}).observe(h);
