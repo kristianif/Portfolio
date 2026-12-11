@@ -82,7 +82,8 @@
   .carousel.ring .cards a.nt{transition:none}
   .carousel.ring .cards a img{pointer-events:none;-webkit-user-drag:none}
   .carousel.ring .cards a:not(.front) span{font-size:18px}
-  .carousel.ring .cbtn{top:calc(50% - 22px)}
+  .carousel.ring .cards a.r span,.carousel.ring .cards a.r small{text-align:right}
+  .carousel.ring .cbtn{top:calc(50% - 22px);z-index:20}
   .carousel.ring .cbtn.prev{left:-6px} .carousel.ring .cbtn.next{right:-6px}
   .cdots{display:none}
   .carousel.ring + .cdots{display:flex;justify-content:center;gap:4px;margin:14px 0 0}
@@ -451,6 +452,7 @@ document.querySelectorAll('details.more').forEach(function(d){
         a.style.opacity=op;a.style.zIndex=10-ao;
         a.style.pointerEvents=op>0?'':'none';
         a.classList.toggle('front',o===0);
+        a.classList.toggle('r',o>0);
         a.tabIndex=o===0?0:-1;
         a.setAttribute('aria-hidden',o===0?'false':'true');
         last[i]=o;
