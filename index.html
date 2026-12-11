@@ -42,7 +42,7 @@
   .label{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#6c6f73;margin:80px 0 0;padding-bottom:10px;border-bottom:2px solid #16191c}
   .proj{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:48px;padding:48px 0;border-bottom:1px solid #d9d6cf}
   .proj:last-of-type{border-bottom:0}
-  .proj .copy{position:sticky;top:24px;align-self:start}
+  .proj .copy{position:sticky;top:72px;align-self:start}
   .proj h3{font-size:36px;line-height:1.02;margin:0 0 6px}
   .proj .when{font-size:15px;color:#6c6f73;margin:0 0 18px}
   .proj p{margin:0 0 14px}
@@ -60,12 +60,25 @@
   .grid a:hover img,.lead a:hover img{opacity:.88}
   .grid.fit img{object-fit:contain;background:#fff}
   details summary{cursor:pointer;font-family:'Barlow Condensed';font-weight:600;font-size:19px;color:#2b6c8c;margin:4px 0 14px}
-  .proj{scroll-margin-top:12px}
+  .proj,.label{scroll-margin-top:58px}
   .proj .result{font-weight:600;color:#16191c;border-left:3px solid #2b6c8c;padding:2px 0 2px 12px;margin:0 0 16px;line-height:1.45}
   .grid figure.fit img{object-fit:contain;background:#fff}
   .intro .side a{color:#23262a;text-decoration:none;border-bottom:1px solid #9fb8c6} .intro .side a:hover{color:#174a63;border-bottom-color:#174a63}
   /* project cards */
-  .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:26px 0 8px}
+  .carousel{position:relative;margin:26px 0 0}
+  .cards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 0 6px}
+  .cards::-webkit-scrollbar{display:none}
+  .cards a{flex:0 0 calc((100% - 42px)/4);scroll-snap-align:start}
+  .cbtn{position:absolute;top:calc(50% - 40px);width:44px;height:44px;border-radius:50%;border:1px solid #c9c5bc;background:#fff;color:#16191c;font-size:30px;line-height:38px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15);z-index:2;padding:0}
+  .cbtn:hover{border-color:#2b6c8c;color:#2b6c8c} .cbtn[disabled]{opacity:0;pointer-events:none}
+  .cbtn.prev{left:-22px} .cbtn.next{right:-22px}
+  .chint{font-size:14px;color:#6c6f73;margin:6px 0 8px}
+  .proj .back{margin-top:22px;font-size:15px} .proj .back a{color:#2b6c8c;text-decoration:none} .proj .back a:hover{text-decoration:underline}
+  .topbar{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(244,242,238,.96);border-bottom:1px solid #d9d6cf;backdrop-filter:blur(6px);transform:translateY(-100%);transition:transform .2s}
+  .topbar.on{transform:none}
+  .topbar .page{display:flex;align-items:center;justify-content:space-between;height:50px}
+  .topbar .tn{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:20px;color:#16191c;text-decoration:none}
+  .topbar nav a{margin-left:22px;font-size:15.5px;color:#23262a;text-decoration:none} .topbar nav a:hover{color:#2b6c8c}
   .cards a{display:block;text-decoration:none;color:#16191c;background:#fff;border:1px solid #e1ded7;border-radius:3px;overflow:hidden;transition:border-color .15s,transform .15s}
   .cards a:hover{border-color:#2b6c8c;transform:translateY(-2px)}
   .cards img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:#ddd}
@@ -101,12 +114,15 @@
     .proj .copy{position:static}
     .job{grid-template-columns:1fr;gap:2px}
     .grid.c3,.grid.c4{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .cards a{flex-basis:calc((100% - 14px)/2.3)}
+    .cbtn{display:none}
   }
   @media (max-width:560px){
     body{font-size:16.5px} .page{padding:0 18px}
     .hero .bar nav a{margin-left:14px;font-size:15px} .hero .bar .name{display:none}
     .hero p{font-size:17px} .hero .credit{right:18px}
+    .cards a{flex-basis:72%}
+    .topbar .tn{display:none} .topbar nav a{margin:0 16px 0 0} .topbar .page{justify-content:flex-start}
   }
 </style>
 <!-- Vercel Web Analytics -->
@@ -116,6 +132,7 @@
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
+<div class="topbar" id="topbar" aria-hidden="true"><div class="page"><a class="tn" href="#">Kristian Felten</a><nav><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a href="Kristian_Felten_Resume.pdf" target="_blank" rel="noopener">Resume</a></nav></div></div>
 <header class="hero">
   <div class="page bar"><a class="name" href="#"><img src="icon-192.png" alt="" style="width:30px;height:30px;vertical-align:-8px;margin-right:10px;border-radius:6px">Kristian Felten</a><nav><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a href="Kristian_Felten_Resume.pdf" target="_blank" rel="noopener">Resume</a></nav></div>
   <div class="page text"><h1>Kristian Felten</h1><p>Mechanical engineering student at the University of Idaho.</p></div>
@@ -137,7 +154,7 @@
 </section>
 
 <h2 class="label" id="projects">Projects</h2>
-<nav class="cards" aria-label="Projects"><a href="#separator"><img src="img/c/cap-built.jpg" alt="" loading="lazy"><span>Pine needle separator</span><small>Senior capstone</small></a><a href="#concrete"><img src="img/c/con-cups.jpg" alt="" loading="lazy"><span>Concrete thermal conductivity</span><small>Lab study</small></a><a href="#pinball"><img src="img/c/pinball-game.jpg" alt="" loading="lazy"><span>Pinball machine</span><small>Class project</small></a><a href="#machining"><img src="img/c/cube.jpg" alt="" loading="lazy"><span>Machining projects</span><small>CNC and manual</small></a><a href="#other"><img src="img/c/pj-model.jpg" alt="" loading="lazy"><span>CAD, CFD and fab</span><small>Other projects</small></a><a href="#jeep"><img src="img/c/jeep-hero.jpg" alt="" loading="lazy"><span>1973 Jeep CJ5</span><small>Frame-off rebuild</small></a><a href="#powerstroke"><img src="img/c/ps-built.jpg" alt="" loading="lazy"><span>7.3L Powerstroke</span><small>Engine rebuild</small></a><a href="#cvt"><img src="img/c/cvt.jpg" alt="" loading="lazy"><span>Subaru CVT cutaway</span><small>Automotive program</small></a></nav>
+<div class="carousel"><button class="cbtn prev" type="button" aria-label="Previous projects">&#8249;</button><nav class="cards" aria-label="Projects"><a href="#separator"><img src="img/c/cap-built.jpg" alt="" loading="lazy"><span>Pine needle separator</span><small>Senior capstone</small></a><a href="#concrete"><img src="img/c/con-cups.jpg" alt="" loading="lazy"><span>Concrete thermal conductivity</span><small>Lab study</small></a><a href="#pondjet"><img src="img/c/pj-model.jpg" alt="" loading="lazy"><span>Aerating pond jet</span><small>CFD in OpenFOAM</small></a><a href="#pinball"><img src="img/c/pinball-game.jpg" alt="" loading="lazy"><span>Pinball machine</span><small>Class project</small></a><a href="#machining"><img src="img/c/cube.jpg" alt="" loading="lazy"><span>Machining projects</span><small>CNC and manual</small></a><a href="#crossmember"><img src="img/c/xm-fab.jpg" alt="" loading="lazy"><span>Transmission crossmember</span><small>Design and fabrication</small></a><a href="#cad"><img src="img/c/fuelcap.jpg" alt="" loading="lazy"><span>CAD parts</span><small>Fusion 360</small></a><a href="#jeep"><img src="img/c/jeep-hero.jpg" alt="" loading="lazy"><span>1973 Jeep CJ5</span><small>Frame-off rebuild</small></a><a href="#powerstroke"><img src="img/c/ps-built.jpg" alt="" loading="lazy"><span>7.3L Powerstroke</span><small>Engine rebuild</small></a><a href="#cvt"><img src="img/c/cvt.jpg" alt="" loading="lazy"><span>Subaru CVT cutaway</span><small>Automotive program</small></a></nav><button class="cbtn next" type="button" aria-label="More projects">&#8250;</button></div><p class="chint">10 projects. Swipe or use the arrows, and tap one to jump to it.</p>
 
 <article class="proj" id="separator">
   <div class="copy">
@@ -146,6 +163,7 @@
     <p class="result">Trommel prototype built and sorting test samples. The target is under 1% debris in the finished needles.</p>
     <p>The IFIRE Lab uses large amounts of pine needles as fuel for fire testing, and right now they're cleaned by hand. Our team is building a machine that does it automatically. Material goes up an inclined conveyor that pulls out the big debris like pinecones and sticks, then into a rotating trommel that sieves out the rest. The goal is less than 1% debris in the finished needles.</p>
     <p>I'm leading the mechanical design and working mostly on the conveyor stage. One idea we're testing uses a cam to bump the belt so larger pieces jump over a baffle while the needles keep going.</p>
+    <p class="back"><a href="#projects">&#8593; All projects</a></p>
   </div>
   <div>
     <figure class="lead"><a href="img/cap-built.jpg" data-cap="Printed trommel frame and inlet funnel, assembled with tube spacers and allthread."><img src="img/cap-built.jpg" alt="Printed trommel frame and inlet funnel, assembled with tube spacers and allthread."></a><figcaption>Printed trommel frame and inlet funnel, assembled with tube spacers and allthread.</figcaption></figure>
@@ -161,10 +179,27 @@
     <p class="result">Perlite mixes conducted about 60% less heat than pea gravel mixes: 0.65 to 1.00 vs. 1.98 to 2.08 W/(m&middot;K).</p>
     <p>For this lab, two classmates and I measured how mix design changes how well concrete conducts heat. We mixed 16 samples of cement, sand and aggregate at 1-2-3 by weight, using either pea gravel or perlite (swapped in at the same volume) and water-cement ratios of 0.4 and 0.6, four of each combination, and tested them in random order. Once they cured, we measured each one with a KD2 Pro thermal properties analyzer.</p>
     <p>The aggregate mattered most. The pea gravel mixes averaged 1.98 to 2.08 W/(m&middot;K), while the perlite mixes averaged 0.65 at a 0.4 water-cement ratio and 1.00 at 0.6, so perlite concrete insulates much better. In our two-factor analysis, only the aggregate effect was statistically significant at 95%. More water raised conductivity in our data, mostly in the perlite mixes, but that change was within our measurement scatter (the KD2 Pro is rated &plusmn;10%), so we couldn't call it a real effect.</p>
+    <p class="back"><a href="#projects">&#8593; All projects</a></p>
   </div>
   <div>
     <figure class="lead"><a href="img/con-cups.jpg" data-cap="Samples at 0.4 and 0.6 water-cement ratio."><img src="img/con-cups.jpg" alt="Concrete samples in labeled cups"></a><figcaption>Samples at 0.4 and 0.6 water-cement ratio.</figcaption></figure>
     <div class="grid c2 "><figure><a href="img/con-kd2.jpg" data-cap="Taking a reading with the KD2 Pro."><img src="img/t/con-kd2.jpg" alt="Taking a reading with the KD2 Pro." loading="lazy"></a><figcaption>Taking a reading with the KD2 Pro.</figcaption></figure><figure><a href="img/con-set.jpg" data-cap="The full set of samples."><img src="img/t/con-set.jpg" alt="The full set of samples." loading="lazy"></a><figcaption>The full set of samples.</figcaption></figure></div>
+  </div>
+</article>
+
+<article class="proj" id="pondjet">
+  <div class="copy">
+    <h3>Aerating pond jet</h3>
+    <p class="when">Personal project, Nov 2026 &ndash; present</p>
+    <p class="result">In CFD, a 42 mm eductor pulled in about 4.3 times the pump flow in pond water, up from 2.6 times at 27 mm.</p>
+    <p>A 3D printed jet that runs off my pond's 5,200 GPH waterfall pump, sits 2 to 4" under the surface and mixes air into the water. My first version pulled air but didn't move much pond water.</p>
+    <p>The new design works like a jet pump. Water goes through a 6.4 mm nozzle and across a sealed air chamber, which pulls air in through a tube above the waterline. The jet then fires into a wider eductor tube and drags extra pond water in with it. I sized the eductor with a 2D axisymmetric model in OpenFOAM. Next is printing it in ASA and testing it in the pond.</p>
+    <p class="back"><a href="#projects">&#8593; All projects</a></p>
+  </div>
+  <div>
+    <figure class="lead"><a href="img/pj-model.jpg" data-cap="New version, with the eductor tube sized in CFD."><img src="img/pj-model.jpg" alt="New version, with the eductor tube sized in CFD."></a><figcaption>New version, with the eductor tube sized in CFD.</figcaption></figure>
+    <div class="grid c3"><figure class="fit"><a href="img/pj-width.jpg" data-cap="CFD water speed for four eductor widths, 27 to 42 mm. The wider tubes pull in more pond water."><img src="img/t/pj-width.jpg" alt="CFD water speed for four eductor widths, 27 to 42 mm. The wider tubes pull in more pond water." loading="lazy"></a><figcaption>CFD water speed for four eductor widths, 27 to 42 mm. The wider tubes pull in more pond water.</figcaption></figure><figure class="fit"><a href="img/pj-v1-section.jpg" data-cap="Section of the first version: the nozzle, the air tube and the cone that pulls in pond water."><img src="img/t/pj-v1-section.jpg" alt="Section of the first version: the nozzle, the air tube and the cone that pulls in pond water." loading="lazy"></a><figcaption>Section of the first version: the nozzle, the air tube and the cone that pulls in pond water.</figcaption></figure><figure class="fit"><a href="img/pj-model-rear.jpg" data-cap="The new version from the pump end, with the hose barb and the air tube."><img src="img/t/pj-model-rear.jpg" alt="The new version from the pump end, with the hose barb and the air tube." loading="lazy"></a><figcaption>The new version from the pump end, with the hose barb and the air tube.</figcaption></figure></div>
+    <details class="more"><summary data-n="5">More photos (5)</summary><div class="grid c3"><figure class="fit"><a href="img/pj-v1.jpg" data-cap="First version of the pond jet."><img src="img/t/pj-v1.jpg" alt="First version of the pond jet." loading="lazy"></a><figcaption>First version of the pond jet.</figcaption></figure><figure class="fit"><a href="img/pj-nozzle.jpg" data-cap="A long, narrow nozzle tube (bottom) doubled the air suction but pulled in less water."><img src="img/t/pj-nozzle.jpg" alt="A long, narrow nozzle tube (bottom) doubled the air suction but pulled in less water." loading="lazy"></a><figcaption>A long, narrow nozzle tube (bottom) doubled the air suction but pulled in less water.</figcaption></figure><figure class="fit"><a href="img/pj-length.jpg" data-cap="Shorter eductors at 42 mm. The jet needs room to spread across the tube."><img src="img/t/pj-length.jpg" alt="Shorter eductors at 42 mm. The jet needs room to spread across the tube." loading="lazy"></a><figcaption>Shorter eductors at 42 mm. The jet needs room to spread across the tube.</figcaption></figure><figure class="fit"><a href="img/pj-mesh.jpg" data-cap="Coarse mesh for the design sweeps, with close-ups at the nozzle and eductor inlet."><img src="img/t/pj-mesh.jpg" alt="Coarse mesh for the design sweeps, with close-ups at the nozzle and eductor inlet." loading="lazy"></a><figcaption>Coarse mesh for the design sweeps, with close-ups at the nozzle and eductor inlet.</figcaption></figure><figure class="fit"><a href="img/pj-setup.jpg" data-cap="Model setup: a half section rotated about the axis, open to the pond on the top and back."><img src="img/t/pj-setup.jpg" alt="Model setup: a half section rotated about the axis, open to the pond on the top and back." loading="lazy"></a><figcaption>Model setup: a half section rotated about the axis, open to the pond on the top and back.</figcaption></figure></div></details>
   </div>
 </article>
 
@@ -174,6 +209,7 @@
     <p class="when">Class project, ME 223</p>
     <p class="result">Finished and playable, with flippers driven by solenoid coils I wound by hand.</p>
     <p>We built a working pinball machine for this class. I made the flipper drive: I wound the solenoid coils myself, made 3D printed flippers for them, and added end-of-stroke switches that signal when each flipper reaches the top of its travel. The whole system runs off a 20V DeWalt battery and is switched through relays from arcade buttons on the side of the cabinet.</p>
+    <p class="back"><a href="#projects">&#8593; All projects</a></p>
   </div>
   <div>
     <figure class="lead"><video src="img/pinball-game-a.mp4" poster="img/pinball-game.jpg" autoplay muted loop playsinline controls preload="metadata" style="display:block;max-width:440px;width:100%;border-radius:2px;background:#000"></video><figcaption>The finished machine being played.</figcaption></figure>
@@ -192,24 +228,37 @@
     <p class="result">A Turner&rsquo;s cube for my CNC machine shop certification, and a working tap wrench from manual machining class.</p>
     <p><b>Turner's cube.</b> I programmed this in Mastercam and milled it on a CNC as part of my machine shop certification. It's four nested cubes cut from one block of aluminum, so each pocket has to break through to the next one without cutting into the cube inside.</p>
     <p><b>Tap wrench.</b> I made this for my manual machining class. It has knurled handles and a sliding jaw that's tightened with brass screws to hold the tap.</p>
+    <p class="back"><a href="#projects">&#8593; All projects</a></p>
   </div>
   <div>
     <div class="grid c2 "><figure><a href="img/cube.jpg" data-cap="Turner's cube, programmed in Mastercam and CNC milled as part of machine shop certification."><img src="img/t/cube.jpg" alt="Turner's cube, programmed in Mastercam and CNC milled as part of machine shop certification." loading="lazy"></a><figcaption>Turner's cube, programmed in Mastercam and CNC milled as part of machine shop certification.</figcaption></figure><figure><a href="img/tapwrench.jpg" data-cap="Tap wrench project for the manual machining class."><img src="img/t/tapwrench.jpg" alt="Tap wrench project for the manual machining class." loading="lazy"></a><figcaption>Tap wrench project for the manual machining class.</figcaption></figure></div>
   </div>
 </article>
 
-<article class="proj" id="other">
+<article class="proj" id="crossmember">
   <div class="copy">
-    <h3>Other projects</h3>
-    <p class="when">Personal projects</p>
-    <p class="result">A crossmember built and finished for a 460 and ZF5 swap, and a pond jet with its eductor sized in OpenFOAM CFD.</p>
-    <p><b>Transmission crossmember.</b> I needed a crossmember for a Ford 460 swap with a ZF5 transmission in a 1978 Ford, so I designed one in Fusion 360 as a sheet metal part with lightening holes along the webs. Then I cut it from flat stock, bent it, welded it and finished it.</p>
-    <p><b>Smaller CAD parts.</b> A brake line mounting bracket to replace rusted originals, and a single-piece gas cap I'm designing for a 1948 Cessna, both in Fusion 360.</p>
-    <p><b>Aerating pond jet.</b> A 3D printed jet that runs off my pond's waterfall pump, pulls air in through a tube above the waterline and drags extra pond water along with it. A new version, with an eductor tube sized in OpenFOAM CFD, is next to print and test in the pond.</p>
+    <h3>Transmission crossmember</h3>
+    <p class="when">Personal project</p>
+    <p class="result">Designed, cut, bent, welded and finished for a Ford 460 and ZF5 swap in a 1978 Ford.</p>
+    <p>I needed a crossmember for a Ford 460 swap with a ZF5 transmission, so I designed one in Fusion 360 as a sheet metal part with lightening holes along the webs. Then I cut it from flat stock, bent it, welded it and finished it.</p>
+    <p class="back"><a href="#projects">&#8593; All projects</a></p>
   </div>
   <div>
-    <div class="grid c3"><figure><a href="img/xm-fab.jpg" data-cap="Transmission crossmember for Ford 460 swap with ZF5 transmission in 1978 Ford."><img src="img/t/xm-fab.jpg" alt="Transmission crossmember for Ford 460 swap with ZF5 transmission in 1978 Ford." loading="lazy"></a><figcaption>Transmission crossmember for Ford 460 swap with ZF5 transmission in 1978 Ford.</figcaption></figure><figure class="fit"><a href="img/pj-v1-section.jpg" data-cap="Section of the first version: the nozzle, the air tube and the cone that pulls in pond water."><img src="img/t/pj-v1-section.jpg" alt="Section of the first version: the nozzle, the air tube and the cone that pulls in pond water." loading="lazy"></a><figcaption>Section of the first version: the nozzle, the air tube and the cone that pulls in pond water.</figcaption></figure><figure class="fit"><a href="img/pj-width.jpg" data-cap="Pond jet CFD: water speed for four eductor widths, 27 to 42 mm."><img src="img/t/pj-width.jpg" alt="Pond jet CFD: water speed for four eductor widths, 27 to 42 mm." loading="lazy"></a><figcaption>Pond jet CFD: water speed for four eductor widths, 27 to 42 mm.</figcaption></figure></div>
-    <details class="more"><summary data-n="7">More photos (7)</summary><div class="grid c3"><figure><a href="img/xm-under.jpg" data-cap="Crossmember CAD, underside."><img src="img/t/xm-under.jpg" alt="Crossmember CAD, underside." loading="lazy"></a><figcaption>Crossmember CAD, underside.</figcaption></figure><figure class="fit"><a href="img/xm-top.jpg" data-cap="Crossmember CAD, top."><img src="img/t/xm-top.jpg" alt="Crossmember CAD, top." loading="lazy"></a><figcaption>Crossmember CAD, top.</figcaption></figure><figure class="fit"><a href="img/bracket.jpg" data-cap="Brake line mounting bracket model to replace rusted originals."><img src="img/t/bracket.jpg" alt="Brake line mounting bracket model to replace rusted originals." loading="lazy"></a><figcaption>Brake line mounting bracket model to replace rusted originals.</figcaption></figure></div><div class="grid c3"><figure class="fit"><a href="img/fuelcap.jpg" data-cap="Designing single piece gas cap for 1948 Cessna."><img src="img/t/fuelcap.jpg" alt="Designing single piece gas cap for 1948 Cessna." loading="lazy"></a><figcaption>Designing single piece gas cap for 1948 Cessna.</figcaption></figure><figure class="fit"><a href="img/pj-v1.jpg" data-cap="First version of the pond jet."><img src="img/t/pj-v1.jpg" alt="First version of the pond jet." loading="lazy"></a><figcaption>First version of the pond jet.</figcaption></figure><figure class="fit"><a href="img/pj-model.jpg" data-cap="New version, with the eductor tube sized in CFD."><img src="img/t/pj-model.jpg" alt="New version, with the eductor tube sized in CFD." loading="lazy"></a><figcaption>New version, with the eductor tube sized in CFD.</figcaption></figure></div><div class="grid c3"><figure class="fit"><a href="img/pj-model-rear.jpg" data-cap="The new version from the pump end, with the hose barb and the air tube."><img src="img/t/pj-model-rear.jpg" alt="The new version from the pump end, with the hose barb and the air tube." loading="lazy"></a><figcaption>The new version from the pump end, with the hose barb and the air tube.</figcaption></figure></div></details>
+    <figure class="lead"><a href="img/xm-fab.jpg" data-cap="Transmission crossmember for Ford 460 swap with ZF5 transmission in 1978 Ford."><img src="img/xm-fab.jpg" alt="Transmission crossmember for Ford 460 swap with ZF5 transmission in 1978 Ford."></a><figcaption>Transmission crossmember for Ford 460 swap with ZF5 transmission in 1978 Ford.</figcaption></figure>
+    <div class="grid c2"><figure><a href="img/xm-under.jpg" data-cap="Crossmember CAD, underside."><img src="img/t/xm-under.jpg" alt="Crossmember CAD, underside." loading="lazy"></a><figcaption>Crossmember CAD, underside.</figcaption></figure><figure class="fit"><a href="img/xm-top.jpg" data-cap="Crossmember CAD, top."><img src="img/t/xm-top.jpg" alt="Crossmember CAD, top." loading="lazy"></a><figcaption>Crossmember CAD, top.</figcaption></figure></div>
+  </div>
+</article>
+
+<article class="proj" id="cad">
+  <div class="copy">
+    <h3>CAD parts</h3>
+    <p class="when">Personal projects, Fusion 360</p>
+    <p class="result">A brake line bracket to replace rusted originals, and a one-piece gas cap for a 1948 Cessna.</p>
+    <p>Smaller parts I've modeled to fix or replace things: a brake line mounting bracket for rusted originals, and a single-piece gas cap I'm designing for a 1948 Cessna.</p>
+    <p class="back"><a href="#projects">&#8593; All projects</a></p>
+  </div>
+  <div>
+    <div class="grid c2"><figure class="fit"><a href="img/bracket.jpg" data-cap="Brake line mounting bracket model to replace rusted originals."><img src="img/t/bracket.jpg" alt="Brake line mounting bracket model to replace rusted originals." loading="lazy"></a><figcaption>Brake line mounting bracket model to replace rusted originals.</figcaption></figure><figure class="fit"><a href="img/fuelcap.jpg" data-cap="Designing single piece gas cap for 1948 Cessna."><img src="img/t/fuelcap.jpg" alt="Designing single piece gas cap for 1948 Cessna." loading="lazy"></a><figcaption>Designing single piece gas cap for 1948 Cessna.</figcaption></figure></div>
   </div>
 </article>
 
@@ -221,6 +270,7 @@
     <p>This Jeep was in a fire and a crash in 2017, and I've been rebuilding it in my own shop since 2020. I took it down to a bare frame, sandblasted everything, and painted, powder coated or Cerakoted every part before it went back on. The underbody and the inside of the tub are done in color-matched Raptor Liner.</p>
     <p>I've done the work myself, from the frame and drivetrain to the wiring and body. It runs a small block Chevy 350 with a rebuilt Quadrajet. A few of the things I built along the way: the twin-stick transfer case linkage and shifters, the fuel lines, seat brackets and transmission tunnel covers. Where an off-the-shelf part didn't fit, I made one, like the fuel filler adapter I designed to clamp against the tub so I wouldn't have to cut the sheet metal.</p>
     <p>I also wired the whole thing myself, including a fender-mounted relay tray, a fuse and relay panel, and a harness with two bulkhead connectors at the firewall so the dash panel comes out for service. The dash has digital reproduction gauges, a GPS speedometer and a switch panel. Body work and paint are done, and now I'm on final assembly.</p>
+    <p class="back"><a href="#projects">&#8593; All projects</a></p>
   </div>
   <div>
     <figure class="lead"><a href="img/jeep-hero.jpg" data-cap="After paint, still in the booth."><img src="img/jeep-hero.jpg" alt="Light blue 1973 Jeep CJ5 in a paint booth"></a><figcaption>After paint, still in the booth.</figcaption></figure>
@@ -244,6 +294,7 @@
     <li>New oil pump, oil cooler, intake boots and all new pressure lines.</li>
     <li>Powder coated intake parts and valve covers.</li>
     </ul>
+    <p class="back"><a href="#projects">&#8593; All projects</a></p>
   </div>
   <div>
     <figure class="lead"><a href="img/ps-built.jpg" data-cap="Engine after assembly, with the turbo I rebuilt."><img src="img/ps-built.jpg" alt="Engine after assembly, with the turbo I rebuilt."></a><figcaption>Engine after assembly, with the turbo I rebuilt.</figcaption></figure>
@@ -258,6 +309,7 @@
     <p class="when">Automotive technology program, North Idaho College</p>
     <p class="result">A finished cutaway that shows the variable pulleys, chain and pump.</p>
     <p>I took a Subaru CVT apart, modified the case, and put it back together as a cutaway so you can see how it works inside: the variable pulleys, the CVT chain and the pump.</p>
+    <p class="back"><a href="#projects">&#8593; All projects</a></p>
   </div>
   <div>
     <figure class="lead"><video src="img/cvt-a.mp4" poster="img/cvt.jpg" autoplay muted loop playsinline controls preload="metadata" style="display:block;max-width:420px;width:100%;border-radius:2px;background:#000"></video><figcaption>A walk around of the cutaway: the variable pulleys, CVT chain and pump.</figcaption></figure>
@@ -344,6 +396,21 @@ document.querySelectorAll('details.more').forEach(function(d){
   var s=d.querySelector('summary'),n=s.dataset.n;
   d.addEventListener('toggle',function(){ s.textContent=d.open?'Hide photos':'More photos ('+n+')'; });
 });
+</script>
+<script>
+(function(){
+  var c=document.querySelector('.cards'),pv=document.querySelector('.cbtn.prev'),nx=document.querySelector('.cbtn.next');
+  if(c){
+    function upd(){pv.disabled=c.scrollLeft<4;nx.disabled=c.scrollLeft+c.clientWidth>=c.scrollWidth-4;}
+    function step(d){var a=c.querySelector('a');var w=a?a.getBoundingClientRect().width+14:c.clientWidth;var n=Math.max(1,Math.floor((c.clientWidth+14)/w));c.scrollBy({left:d*n*w,behavior:'smooth'});}
+    pv.addEventListener('click',function(){step(-1);});nx.addEventListener('click',function(){step(1);});
+    c.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
+  }
+  var tb=document.getElementById('topbar'),h=document.querySelector('.hero');
+  if(tb&&h&&'IntersectionObserver' in window){
+    new IntersectionObserver(function(e){var on=!e[0].isIntersecting;tb.classList.toggle('on',on);tb.setAttribute('aria-hidden',on?'false':'true');}).observe(h);
+  }
+})();
 </script>
 </body>
 </html>
