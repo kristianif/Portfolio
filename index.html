@@ -73,6 +73,23 @@
   .cbtn:hover{border-color:#2b6c8c;color:#2b6c8c} .cbtn[disabled]{opacity:0;pointer-events:none}
   .cbtn.prev{left:-22px} .cbtn.next{right:-22px}
   .chint{font-size:14px;color:#6c6f73;margin:6px 0 8px} .chint .hm{display:none}
+  /* looping carousel (turned on by JS; without JS the cards scroll sideways) */
+  .carousel.ring{margin-top:30px}
+  .carousel.ring .cards{display:block;position:relative;overflow:hidden;height:var(--h,360px);padding:0;scroll-snap-type:none;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+  .carousel.ring .cards a{position:absolute;left:50%;top:50%;width:var(--w,380px);transition:transform .5s cubic-bezier(.22,.61,.36,1),opacity .5s,box-shadow .5s,border-color .15s;will-change:transform;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+  .carousel.ring .cards a.front{box-shadow:0 12px 30px rgba(0,0,0,.22);border-color:#c9c5bc}
+  .carousel.ring .cards a.front:hover{border-color:#2b6c8c}
+  .carousel.ring .cards a.nt{transition:none}
+  .carousel.ring .cards a img{pointer-events:none;-webkit-user-drag:none}
+  .carousel.ring .cards a:not(.front) span{font-size:18px}
+  .carousel.ring .cbtn{top:calc(50% - 22px)}
+  .carousel.ring .cbtn.prev{left:-6px} .carousel.ring .cbtn.next{right:-6px}
+  .cdots{display:none}
+  .carousel.ring + .cdots{display:flex;justify-content:center;gap:4px;margin:14px 0 0}
+  .cdots button{width:22px;height:22px;border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .cdots button::after{content:"";width:8px;height:8px;border-radius:50%;background:#c9c5bc;transition:background .2s,transform .2s}
+  .cdots button[aria-current="true"]::after{background:#2b6c8c;transform:scale(1.3)}
+  .carousel.ring ~ .chint{text-align:center}
   .proj .back{margin-top:22px;font-size:15px} .proj .back a{color:#2b6c8c;text-decoration:none} .proj .back a:hover{text-decoration:underline}
   .topbar{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(244,242,238,.96);border-bottom:1px solid #d9d6cf;backdrop-filter:blur(6px);transform:translateY(-100%);transition:transform .2s}
   .topbar.on{transform:none}
@@ -154,7 +171,7 @@
 </section>
 
 <h2 class="label" id="projects">Projects</h2>
-<div class="carousel"><button class="cbtn prev" type="button" aria-label="Previous projects">&#8249;</button><nav class="cards" aria-label="Projects"><a href="#separator"><img src="img/c/cap-built.jpg" alt="" loading="lazy"><span>Pine needle separator</span><small>Senior capstone</small></a><a href="#concrete"><img src="img/c/con-cups.jpg" alt="" loading="lazy"><span>Concrete thermal conductivity</span><small>Lab study</small></a><a href="#pondjet"><img src="img/c/pj-model.jpg" alt="" loading="lazy"><span>Aerating pond jet</span><small>CFD in OpenFOAM</small></a><a href="#pinball"><img src="img/c/pinball-game.jpg" alt="" loading="lazy"><span>Pinball machine</span><small>Class project</small></a><a href="#machining"><img src="img/c/cube.jpg" alt="" loading="lazy"><span>Machining projects</span><small>CNC and manual</small></a><a href="#crossmember"><img src="img/c/xm-fab.jpg" alt="" loading="lazy"><span>Transmission crossmember</span><small>Design and fabrication</small></a><a href="#cad"><img src="img/c/fuelcap.jpg" alt="" loading="lazy"><span>CAD parts</span><small>Fusion 360</small></a><a href="#jeep"><img src="img/c/jeep-hero.jpg" alt="" loading="lazy"><span>1973 Jeep CJ5</span><small>Frame-off rebuild</small></a><a href="#powerstroke"><img src="img/c/ps-built.jpg" alt="" loading="lazy"><span>7.3L Powerstroke</span><small>Engine rebuild</small></a><a href="#cvt"><img src="img/c/cvt.jpg" alt="" loading="lazy"><span>Subaru CVT cutaway</span><small>Automotive program</small></a></nav><button class="cbtn next" type="button" aria-label="More projects">&#8250;</button></div><p class="chint">10 projects. <span class="hd">Use the arrows to see them all</span><span class="hm">Swipe to see them all</span>, and tap one to jump to it.</p>
+<div class="carousel"><button class="cbtn prev" type="button" aria-label="Previous projects">&#8249;</button><nav class="cards" aria-label="Projects"><a href="#separator"><img src="img/c/cap-rig.jpg" alt="" loading="lazy"><span>Pine needle separator</span><small>Senior capstone</small></a><a href="#concrete"><img src="img/c/con-cups.jpg" alt="" loading="lazy"><span>Concrete thermal conductivity</span><small>Lab study</small></a><a href="#pondjet"><img src="img/c/pj-model.jpg" alt="" loading="lazy"><span>Aerating pond jet</span><small>CFD in OpenFOAM</small></a><a href="#pinball"><img src="img/c/pinball-game.jpg" alt="" loading="lazy"><span>Pinball machine</span><small>Class project</small></a><a href="#machining"><img src="img/c/cube.jpg" alt="" loading="lazy"><span>Machining projects</span><small>CNC and manual</small></a><a href="#crossmember"><img src="img/c/xm-fab.jpg" alt="" loading="lazy"><span>Transmission crossmember</span><small>Design and fabrication</small></a><a href="#cad"><img src="img/c/fuelcap.jpg" alt="" loading="lazy"><span>CAD parts</span><small>Fusion 360</small></a><a href="#jeep"><img src="img/c/jeep-hero.jpg" alt="" loading="lazy"><span>1973 Jeep CJ5</span><small>Frame-off rebuild</small></a><a href="#powerstroke"><img src="img/c/ps-built.jpg" alt="" loading="lazy"><span>7.3L Powerstroke</span><small>Engine rebuild</small></a><a href="#cvt"><img src="img/c/cvt.jpg" alt="" loading="lazy"><span>Subaru CVT cutaway</span><small>Automotive program</small></a></nav><button class="cbtn next" type="button" aria-label="More projects">&#8250;</button></div><div class="cdots" aria-label="Choose a project"></div><p class="chint">10 projects. <span class="hd">Use the arrows to spin through them</span><span class="hm">Swipe to spin through them</span>, and tap the front one to open it.</p>
 
 <article class="proj" id="separator">
   <div class="copy">
@@ -399,12 +416,71 @@ document.querySelectorAll('details.more').forEach(function(d){
 </script>
 <script>
 (function(){
-  var c=document.querySelector('.cards'),pv=document.querySelector('.cbtn.prev'),nx=document.querySelector('.cbtn.next');
+  var wrap=document.querySelector('.carousel'),c=wrap&&wrap.querySelector('.cards');
   if(c){
-    function upd(){pv.disabled=c.scrollLeft<4;nx.disabled=c.scrollLeft+c.clientWidth>=c.scrollWidth-4;}
-    function step(d){var a=c.querySelector('a');var w=a?a.getBoundingClientRect().width+14:c.clientWidth;var n=Math.max(1,Math.floor((c.clientWidth+14)/w));c.scrollBy({left:d*n*w,behavior:'smooth'});}
-    pv.addEventListener('click',function(){step(-1);});nx.addEventListener('click',function(){step(1);});
-    c.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
+    var pv=wrap.querySelector('.cbtn.prev'),nx=wrap.querySelector('.cbtn.next'),dots=document.querySelector('.cdots');
+    var cards=[].slice.call(c.querySelectorAll('a')),n=cards.length,cur=0,last={},W=380,X1=0,X2=0,phone=false;
+    wrap.classList.add('ring');
+    pv.setAttribute('aria-label','Previous project');nx.setAttribute('aria-label','Next project');
+    cards.forEach(function(a,i){
+      var b=document.createElement('button');b.type='button';
+      b.setAttribute('aria-label',a.querySelector('span').textContent);
+      b.addEventListener('click',function(){go(i);});dots.appendChild(b);
+      a.querySelector('img').loading='eager';
+    });
+    var db=[].slice.call(dots.children);
+    function off(i){var o=((i-cur)%n+n)%n;if(o>n/2)o-=n;return o;}
+    function size(){
+      var cw=c.clientWidth;phone=cw<620;
+      W=phone?Math.round(cw*0.74):Math.round(Math.min(420,cw*0.4));
+      X1=phone?W*0.70:W*0.66;X2=W*1.06;
+      c.style.setProperty('--w',W+'px');
+      var h=0;cards.forEach(function(a){h=Math.max(h,a.offsetHeight);});
+      c.style.setProperty('--h',(h+28)+'px');
+      place(true);
+    }
+    function place(instant){
+      cards.forEach(function(a,i){
+        var o=off(i),ao=Math.abs(o);
+        var x=o===0?0:(o>0?1:-1)*(ao===1?X1:X2+(ao-2)*W*0.4);
+        var sc=ao===0?1:ao===1?0.8:0.64;
+        var op=ao===0?1:ao===1?(phone?0.7:0.9):ao===2&&!phone?0.55:0;
+        var jump=instant||(i in last&&Math.abs(o-last[i])>n/2);
+        a.classList.toggle('nt',jump);
+        a.style.transform='translate(-50%,-50%) translateX('+x.toFixed(1)+'px) scale('+sc+')';
+        a.style.opacity=op;a.style.zIndex=10-ao;
+        a.style.pointerEvents=op>0?'':'none';
+        a.classList.toggle('front',o===0);
+        a.tabIndex=o===0?0:-1;
+        a.setAttribute('aria-hidden',o===0?'false':'true');
+        last[i]=o;
+      });
+      if(instant)c.offsetWidth;
+      db.forEach(function(b,i){b.setAttribute('aria-current',i===cur?'true':'false');});
+    }
+    function go(i){cur=((i%n)+n)%n;place(false);}
+    pv.addEventListener('click',function(){go(cur-1);});
+    nx.addEventListener('click',function(){go(cur+1);});
+    wrap.addEventListener('keydown',function(e){
+      if(e.key==='ArrowLeft'){go(cur-1);e.preventDefault();}
+      else if(e.key==='ArrowRight'){go(cur+1);e.preventDefault();}
+    });
+    var sx=null,sy=0,dx=0,moved=false;
+    c.addEventListener('pointerdown',function(e){if(e.button>0)return;sx=e.clientX;sy=e.clientY;dx=0;moved=false;});
+    c.addEventListener('pointermove',function(e){if(sx===null)return;dx=e.clientX-sx;if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(e.clientY-sy))moved=true;});
+    function end(){if(sx===null)return;if(moved&&Math.abs(dx)>36)go(cur+(dx<0?1:-1));sx=null;}
+    c.addEventListener('pointerup',end);c.addEventListener('pointercancel',function(){sx=null;});
+    c.addEventListener('pointerleave',end);
+    c.addEventListener('dragstart',function(e){e.preventDefault();});
+    cards.forEach(function(a,i){
+      a.addEventListener('click',function(e){
+        if(moved){e.preventDefault();moved=false;return;}
+        if(off(i)!==0){e.preventDefault();go(i);}
+      });
+    });
+    window.addEventListener('resize',size);
+    window.addEventListener('load',size);
+    size();
   }
   var tb=document.getElementById('topbar'),h=document.querySelector('.hero');
   if(tb&&h&&'IntersectionObserver' in window){
