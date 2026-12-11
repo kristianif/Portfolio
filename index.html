@@ -241,6 +241,20 @@
 
 <article class="proj">
   <div class="copy">
+    <h3>Aerating pond jet</h3>
+    <p class="when">Personal project, Nov 2026 &ndash; present</p>
+    <p>My pond has a 5,200 GPH waterfall pump on a 2" line. I teed a 3/4" line off it to feed a 3D printed jet that sits 2 to 4" under the surface and mixes air into the water. My first version was a small venturi with an air port in the throat. It printed fine and pulled air, but it didn't move much pond water.</p>
+    <p>The newer design works like a jet pump. Water goes through a 6.4 mm nozzle and across a sealed air chamber, which pulls air in through a tube that sticks up above the waterline. The jet then fires into a wider eductor tube with a rounded mouth and drags extra pond water in with it.</p>
+    <p>To size the eductor, the design was compared in CFD using OpenFOAM: a steady 2D axisymmetric model, water only, with the wall profile cut from the CAD. Going from a 27 mm to a 42 mm eductor raised the water pulled in from about 2.6 to 4.3 times the pump flow, with the same air suction. A long, narrow nozzle tube doubled the air suction but pulled in less water, so that idea got dropped.</p>
+    <p>Next is a compact version with a 42 mm eductor, about 7.3" long so it prints in one piece. Those CFD numbers are with the air closed off, so I expect less once air is flowing. The plan is to model it in Fusion 360, print it in ASA and test it in the pond.</p>
+  </div>
+  <div>
+    <figure class="lead"><a href="img/pj-width.jpg" data-cap="CFD water speed for four eductor widths, 27 to 42 mm. The wider tubes pull in more pond water."><img src="img/pj-width.jpg" alt="CFD water speed for four eductor widths, 27 to 42 mm. The wider tubes pull in more pond water."></a><figcaption>CFD water speed for four eductor widths, 27 to 42 mm. The wider tubes pull in more pond water.</figcaption></figure>
+    <div class="grid c2 fit"><figure><a href="img/pj-nozzle.jpg" data-cap="A long, narrow nozzle tube (bottom) doubled the air suction but pulled in less water."><img src="img/t/pj-nozzle.jpg" alt="A long, narrow nozzle tube (bottom) doubled the air suction but pulled in less water." loading="lazy"></a><figcaption>A long, narrow nozzle tube (bottom) doubled the air suction but pulled in less water.</figcaption></figure><figure><a href="img/pj-length.jpg" data-cap="Shorter eductors at 42 mm. The jet needs room to spread across the tube."><img src="img/t/pj-length.jpg" alt="Shorter eductors at 42 mm. The jet needs room to spread across the tube." loading="lazy"></a><figcaption>Shorter eductors at 42 mm. The jet needs room to spread across the tube.</figcaption></figure><figure><a href="img/pj-mesh.jpg" data-cap="Coarse mesh for the design sweeps, with close-ups at the nozzle and eductor inlet."><img src="img/t/pj-mesh.jpg" alt="Coarse mesh for the design sweeps, with close-ups at the nozzle and eductor inlet." loading="lazy"></a><figcaption>Coarse mesh for the design sweeps, with close-ups at the nozzle and eductor inlet.</figcaption></figure><figure><a href="img/pj-setup.jpg" data-cap="Model setup: a half section rotated about the axis, open to the pond on the top and back."><img src="img/t/pj-setup.jpg" alt="Model setup: a half section rotated about the axis, open to the pond on the top and back." loading="lazy"></a><figcaption>Model setup: a half section rotated about the axis, open to the pond on the top and back.</figcaption></figure></div>
+  </div>
+</article>
+<article class="proj">
+  <div class="copy">
     <h3>Other projects</h3>
     <p class="when">Personal projects</p>
     <p><b>Transmission crossmember.</b> I needed a crossmember for a Ford 460 swap with a ZF5 transmission in a 1978 Ford, so I designed one in Fusion 360 as a sheet metal part with lightening holes along the webs. Then I cut it from flat stock, bent it, welded it and finished it.</p>
