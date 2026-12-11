@@ -72,7 +72,7 @@
   .cbtn{position:absolute;top:calc(50% - 40px);width:44px;height:44px;border-radius:50%;border:1px solid #c9c5bc;background:#fff;color:#16191c;font-size:30px;line-height:38px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15);z-index:2;padding:0}
   .cbtn:hover{border-color:#2b6c8c;color:#2b6c8c} .cbtn[disabled]{opacity:0;pointer-events:none}
   .cbtn.prev{left:-22px} .cbtn.next{right:-22px}
-  .chint{font-size:14px;color:#6c6f73;margin:6px 0 8px}
+  .chint{font-size:14px;color:#6c6f73;margin:6px 0 8px} .chint .hm{display:none}
   .proj .back{margin-top:22px;font-size:15px} .proj .back a{color:#2b6c8c;text-decoration:none} .proj .back a:hover{text-decoration:underline}
   .topbar{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(244,242,238,.96);border-bottom:1px solid #d9d6cf;backdrop-filter:blur(6px);transform:translateY(-100%);transition:transform .2s}
   .topbar.on{transform:none}
@@ -115,7 +115,7 @@
     .job{grid-template-columns:1fr;gap:2px}
     .grid.c3,.grid.c4{grid-template-columns:repeat(2,minmax(0,1fr))}
     .cards a{flex-basis:calc((100% - 14px)/2.3)}
-    .cbtn{display:none}
+    .cbtn{display:none} .chint .hd{display:none} .chint .hm{display:inline}
   }
   @media (max-width:560px){
     body{font-size:16.5px} .page{padding:0 18px}
@@ -154,7 +154,7 @@
 </section>
 
 <h2 class="label" id="projects">Projects</h2>
-<div class="carousel"><button class="cbtn prev" type="button" aria-label="Previous projects">&#8249;</button><nav class="cards" aria-label="Projects"><a href="#separator"><img src="img/c/cap-built.jpg" alt="" loading="lazy"><span>Pine needle separator</span><small>Senior capstone</small></a><a href="#concrete"><img src="img/c/con-cups.jpg" alt="" loading="lazy"><span>Concrete thermal conductivity</span><small>Lab study</small></a><a href="#pondjet"><img src="img/c/pj-model.jpg" alt="" loading="lazy"><span>Aerating pond jet</span><small>CFD in OpenFOAM</small></a><a href="#pinball"><img src="img/c/pinball-game.jpg" alt="" loading="lazy"><span>Pinball machine</span><small>Class project</small></a><a href="#machining"><img src="img/c/cube.jpg" alt="" loading="lazy"><span>Machining projects</span><small>CNC and manual</small></a><a href="#crossmember"><img src="img/c/xm-fab.jpg" alt="" loading="lazy"><span>Transmission crossmember</span><small>Design and fabrication</small></a><a href="#cad"><img src="img/c/fuelcap.jpg" alt="" loading="lazy"><span>CAD parts</span><small>Fusion 360</small></a><a href="#jeep"><img src="img/c/jeep-hero.jpg" alt="" loading="lazy"><span>1973 Jeep CJ5</span><small>Frame-off rebuild</small></a><a href="#powerstroke"><img src="img/c/ps-built.jpg" alt="" loading="lazy"><span>7.3L Powerstroke</span><small>Engine rebuild</small></a><a href="#cvt"><img src="img/c/cvt.jpg" alt="" loading="lazy"><span>Subaru CVT cutaway</span><small>Automotive program</small></a></nav><button class="cbtn next" type="button" aria-label="More projects">&#8250;</button></div><p class="chint">10 projects. Swipe or use the arrows, and tap one to jump to it.</p>
+<div class="carousel"><button class="cbtn prev" type="button" aria-label="Previous projects">&#8249;</button><nav class="cards" aria-label="Projects"><a href="#separator"><img src="img/c/cap-built.jpg" alt="" loading="lazy"><span>Pine needle separator</span><small>Senior capstone</small></a><a href="#concrete"><img src="img/c/con-cups.jpg" alt="" loading="lazy"><span>Concrete thermal conductivity</span><small>Lab study</small></a><a href="#pondjet"><img src="img/c/pj-model.jpg" alt="" loading="lazy"><span>Aerating pond jet</span><small>CFD in OpenFOAM</small></a><a href="#pinball"><img src="img/c/pinball-game.jpg" alt="" loading="lazy"><span>Pinball machine</span><small>Class project</small></a><a href="#machining"><img src="img/c/cube.jpg" alt="" loading="lazy"><span>Machining projects</span><small>CNC and manual</small></a><a href="#crossmember"><img src="img/c/xm-fab.jpg" alt="" loading="lazy"><span>Transmission crossmember</span><small>Design and fabrication</small></a><a href="#cad"><img src="img/c/fuelcap.jpg" alt="" loading="lazy"><span>CAD parts</span><small>Fusion 360</small></a><a href="#jeep"><img src="img/c/jeep-hero.jpg" alt="" loading="lazy"><span>1973 Jeep CJ5</span><small>Frame-off rebuild</small></a><a href="#powerstroke"><img src="img/c/ps-built.jpg" alt="" loading="lazy"><span>7.3L Powerstroke</span><small>Engine rebuild</small></a><a href="#cvt"><img src="img/c/cvt.jpg" alt="" loading="lazy"><span>Subaru CVT cutaway</span><small>Automotive program</small></a></nav><button class="cbtn next" type="button" aria-label="More projects">&#8250;</button></div><p class="chint">10 projects. <span class="hd">Use the arrows to see them all</span><span class="hm">Swipe to see them all</span>, and tap one to jump to it.</p>
 
 <article class="proj" id="separator">
   <div class="copy">
